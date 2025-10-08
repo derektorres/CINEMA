@@ -15,7 +15,7 @@ public class MainPruebas {
     
     public static void main(String[] args) {
         Torre TorreA = new Torre();
-        TorreA.generar(4);
+        TorreA.generar(3);
         for (int i = 0; i < TorreA.getDiscos().size(); i++) {
         System.out.println(TorreA.getDiscos().get(i));
         
