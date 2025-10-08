@@ -16,19 +16,11 @@ public class MovimientosTorres {
     
     
     public int resolver(int n, int origen, int auxiliar, int destino, List<String> pasos) {  
-        if (n > 0) {
-            } else {
-            return 0;
-        }
-        if (n < 31) {
-            return (1 << n) - 1;
-        }
-        long movimientos = 1L;
-        for (int i = 0; i < n; i++) {
-        movimientos <<= 1;
-        if (movimientos - 1 > Integer.MAX_VALUE) {
-            return Integer.MAX_VALUE;
-        }
-    }
-    return (int)(movimientos - 1);
-}}
+    if (n <= 0) return 0;
+    
+    if (n >= 31) return Integer.MAX_VALUE;
+    return resolver(n - 1, origen, destino, auxiliar, null)
+         + 1
+         + resolver(n - 1, auxiliar, origen, destino, null);   
+}
+}
