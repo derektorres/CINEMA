@@ -350,7 +350,7 @@ public class UI extends javax.swing.JFrame {
     modelA.setRowCount(0);
     txtNumeroDeDiscos.setText("");
     lblMovimientosNecesarios.setText( "" + hanoi.resolver(TorreA.getDiscos().size(), 1, 2, 3, pasos));
-    for (int i = 0; i <= TorreA.getDiscos().size(); i++) {
+    for (int i = 0; i < TorreA.getDiscos().size(); i++) {
         modelA.insertRow(i, new Object[]{ TorreA.getDiscos().get(i) });
         modelB.setRowCount(0);
         modelC.setRowCount(0);
