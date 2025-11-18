@@ -19,7 +19,7 @@ public class CineInterfaz extends javax.swing.JFrame {
     private Salas sala3;
     private CineInterfaz parent;
     
-
+//alo jsjsjs
     /**
      * Creates new form CineInterfaz
      */
