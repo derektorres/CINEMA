@@ -4,19 +4,138 @@
  */
 package itson.edu.mx.UI;
 
+import itson.edu.mx.classes.Sala;
+import itson.edu.mx.classes.Funcion;
+import itson.edu.mx.classes.Asiento;
+import java.util.ArrayList;
+import java.util.List;
+import javax.swing.JTable;
+import javax.swing.table.DefaultTableModel;
+
 /**
  *
  * @author torre
  */
+    
 public class SeleccionarFuncionesUI extends javax.swing.JFrame {
+    
+    private Sala salaVip1;
+    private Sala salaVip2;
+    private Sala salaVip3;
 
     /**
      * Creates new form SeleccionarFuncionesUI
      */
     public SeleccionarFuncionesUI() {
         initComponents();
+        inicializarDatos(); 
+        
+        
+        //Cargar los datos en las tablas 
+        cargarFuncionesEnTabla(salaVip1, tblSala1);
+        cargarFuncionesEnTabla(salaVip2, tblSala2);
+        cargarFuncionesEnTabla(salaVip3, tblSala3);
     }
+    
+    
+    //INICIALIZAR DATOSSSSSSSSSSSSSSS
+    private void inicializarDatos() {
+        
+        List<Asiento> asientosCompletos = new ArrayList<>();
+    
+        List<Asiento> asientosSala1 = crearListaDeAsientos(16);
+        List<Asiento> asientosSala2 = crearListaDeAsientos(16);
+        List<Asiento> asientosSala3 = crearListaDeAsientos(16);
 
+        //CREAR SALAS
+        salaVip1 = new Sala();
+        salaVip2 = new Sala();
+        salaVip3 = new Sala();
+        
+        //LLENAR SALA 1
+        List<Funcion> funcionesSala1 = new ArrayList<>();
+        Funcion f1_1 = new Funcion();
+        f1_1.rellenarDatos("TELEFONO NEGRO 2", 80, salaVip1, "17:00");
+        Funcion f1_2 = new Funcion();
+        f1_2.rellenarDatos("Saw 3", 80, salaVip1, "20:00");
+        funcionesSala1.add(f1_1);
+        funcionesSala1.add(f1_2);
+        
+        salaVip1.rellenarDatos(1, "SALA VIP I", asientosSala1, funcionesSala1);
+        
+        //RELLENAR SALA 2
+        List<Funcion> funcionesSala2 = new ArrayList<>();
+        Funcion f2_1 = new Funcion();
+        f2_1.rellenarDatos("Chainsaw Man La Película: Arco de Reze", 100, salaVip2, "18:30");
+        Funcion f2_2 = new Funcion();
+        f2_2.rellenarDatos("Destino final 5", 100, salaVip2, "21:30");
+        funcionesSala2.add(f2_1);
+        funcionesSala2.add(f2_2);
+        
+        salaVip2.rellenarDatos(2, "SALA VIP II", asientosSala2, funcionesSala2);
+
+        //RELLENAR SALA 3
+        List<Funcion> funcionesSala3 = new ArrayList<>();
+        Funcion f3_1 = new Funcion();
+        f3_1.rellenarDatos("A pesar de ti", 75, salaVip3, "19:00");
+        Funcion f3_2 = new Funcion();
+        f3_2.rellenarDatos("Terminator9", 90, salaVip3, "13:00");
+        funcionesSala3.add(f3_1);
+        funcionesSala3.add(f3_2);
+        
+        salaVip3.rellenarDatos(3, "SALA VIP III", asientosSala3 , funcionesSala3);
+    }
+    
+    
+    //CARGAR LAS PELICULAS EN LAS TABLAS
+    private void cargarFuncionesEnTabla(Sala sala, JTable tabla) {
+        
+        DefaultTableModel modelo = (DefaultTableModel) tabla.getModel();
+        
+        modelo.setRowCount(0);
+        
+        for (Funcion funcion : sala.getFunciones()) {
+            Object[] fila = new Object[]{
+                funcion.getNombreFuncion(),
+                funcion.getHoraFuncion(),
+                "$" + funcion.getPrecioBoleto()
+            };
+            modelo.addRow(fila);
+        }
+    }    
+        
+        
+    private List<Asiento> crearListaDeAsientos(int cantidad) {
+        
+        List<Asiento> listaAsientos = new ArrayList<>();
+        for (int i = 0; i < cantidad; i++) {
+            Asiento nuevoAsiento = new Asiento();
+        
+        //ID del 1 hasta la cantidad, y desocupado false
+            nuevoAsiento.rellenarDatos(i + 1, false); 
+            listaAsientos.add(nuevoAsiento);
+        }
+        
+        return listaAsientos;
+}    
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -95,14 +214,34 @@ public class SeleccionarFuncionesUI extends javax.swing.JFrame {
 
         btnEscogerSala1.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnEscogerSala1.setText("ESCOGER ASIENTO");
+        btnEscogerSala1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnEscogerSala1ActionPerformed(evt);
+            }
+        });
 
         btnEscogerSala2.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnEscogerSala2.setText("ESCOGER ASIENTO");
+        btnEscogerSala2.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnEscogerSala2ActionPerformed(evt);
+            }
+        });
 
         btnEscogerSala3.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnEscogerSala3.setText("ESCOGER ASIENTO");
+        btnEscogerSala3.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnEscogerSala3ActionPerformed(evt);
+            }
+        });
 
         btnRegiistros.setText("VER REGISTROS");
+        btnRegiistros.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnRegiistrosActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -162,6 +301,90 @@ public class SeleccionarFuncionesUI extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnEscogerSala1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEscogerSala1ActionPerformed
+        // TODO add your handling code here:
+        //Crea un contenedor JFrame para la nueva ventana
+        SeleccionarAsientoUI panelAsientos = new SeleccionarAsientoUI(salaVip1);
+        
+        
+        javax.swing.JFrame asientoFrame = new javax.swing.JFrame();
+    
+
+    
+        //Agrega el panel al JFrame
+        asientoFrame.add(panelAsientos);
+    
+        //Ajusta el tamaño de la ventana al contenido del panel
+        asientoFrame.pack();
+    
+        //Muestra la nueva ventana
+        asientoFrame.setVisible(true);
+    
+        
+        
+    }//GEN-LAST:event_btnEscogerSala1ActionPerformed
+
+    private void btnEscogerSala2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEscogerSala2ActionPerformed
+        //TODO add your handling code here:
+        //Crea un contenedor JFrame para la nueva ventana
+        SeleccionarAsientoUI panelAsientos = new SeleccionarAsientoUI(salaVip2);
+        
+        javax.swing.JFrame asientoFrame = new javax.swing.JFrame();
+    
+        //Agrega el panel al JFrame
+        asientoFrame.add(panelAsientos);
+    
+        //Ajusta el tamaño de la ventana al contenido del panel
+        asientoFrame.pack();
+    
+        //Muestra la nueva ventana
+        asientoFrame.setVisible(true);
+    
+        
+    }//GEN-LAST:event_btnEscogerSala2ActionPerformed
+
+    private void btnEscogerSala3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEscogerSala3ActionPerformed
+        // TODO add your handling code here:
+        //Crea un contenedor JFrame para la nueva ventana
+        SeleccionarAsientoUI panelAsientos = new SeleccionarAsientoUI(salaVip3);
+        
+        javax.swing.JFrame asientoFrame = new javax.swing.JFrame();
+    
+        //Agrega el panel al JFrame
+        asientoFrame.add(panelAsientos);
+    
+        //Ajusta el tamaño de la ventana al contenido del panel
+        asientoFrame.pack();
+    
+        //Muestra la nueva ventana
+        asientoFrame.setVisible(true);
+    
+    }//GEN-LAST:event_btnEscogerSala3ActionPerformed
+
+    private void btnRegiistrosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRegiistrosActionPerformed
+        // TODO add your handling code here:
+        
+        //Crea una lista que contenga TODAS las instancias de Sala
+        List<Sala> todasLasSalas = new ArrayList<>();
+        todasLasSalas.add(salaVip1); 
+        todasLasSalas.add(salaVip2);
+        todasLasSalas.add(salaVip3);
+        
+        //Crear el contenedor JFrame para la nueva interfaz
+        javax.swing.JFrame registrosFrame = new javax.swing.JFrame("Registros de Ventas por Sala");
+        
+        //Crea el panel de registros, pasando la lista de todas las salas
+        RegistrosSalasUI panelRegistros = new RegistrosSalasUI(todasLasSalas);
+        
+        //Configurar y mostrar la ventana
+        registrosFrame.add(panelRegistros);
+        registrosFrame.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        registrosFrame.pack();
+        registrosFrame.setLocationRelativeTo(this); // Centrar la ventana respecto a la ventana actual
+        registrosFrame.setVisible(true);
+        
+    }//GEN-LAST:event_btnRegiistrosActionPerformed
 
     /**
      * @param args the command line arguments

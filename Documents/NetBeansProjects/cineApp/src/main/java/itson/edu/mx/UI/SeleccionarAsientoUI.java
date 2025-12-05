@@ -4,11 +4,106 @@
  */
 package itson.edu.mx.UI;
 
+import itson.edu.mx.classes.Asiento;
+import itson.edu.mx.classes.Sala;
+import java.awt.Color;
+import javax.swing.JButton;
+
 /**
  *
  * @author torre
  */
 public class SeleccionarAsientoUI extends javax.swing.JPanel {
+    
+    private Sala salaActual;
+    
+    public SeleccionarAsientoUI(Sala sala) {
+        this.salaActual = sala;
+        initComponents();
+        cargarEstadoAsientos();
+    } 
+    
+    private void seleccionarAsiento(int idAsiento, JButton boton) {
+    //Marcar asiento como ocupado en la lista de la Sala
+    for (Asiento asiento : salaActual.getAsientos()) {
+        if (asiento.getAsientoID() == idAsiento) {
+            //Asegurarse de que no este ocupado antes de comprar
+            if (!asiento.isOcupao()) { 
+                asiento.setOcupao(true); 
+                
+                //Actualizar la vista del boton
+                boton.setBackground(Color.RED);
+                boton.setEnabled(false); //Deshabilita el boton
+                
+                //Abrir la ventana de Datos del Cliente 
+                abrirDatosCliente(asiento);
+                
+                break;
+            } else {
+                //Si ya esta ocupado da un error
+                javax.swing.JOptionPane.showMessageDialog(this, 
+                        "El asiento ya está ocupado.", "Error", 
+                        javax.swing.JOptionPane.ERROR_MESSAGE);
+            }
+        }
+    }
+}
+    //funcion que abre los datos del cliente
+    private void abrirDatosCliente(Asiento asiento) {
+    javax.swing.JFrame datosFrame = new javax.swing.JFrame("Datos del Cliente");
+    DatosClienteUI panelDatos = new DatosClienteUI(salaActual, asiento);
+    datosFrame.add(panelDatos);
+    datosFrame.pack();
+    datosFrame.setVisible(true);
+}
+    
+    private void cargarEstadoAsientos() {
+    //Recorrer la lista de asientos de la Sala
+    for (Asiento asiento : salaActual.getAsientos()) {
+        if (asiento.isOcupao()) {
+            
+            //Si esta ocupado, encontrar el botón correspondiente y actualizarlo
+            javax.swing.JButton boton = obtenerBotonPorId(asiento.getAsientoID());
+            
+            if (boton != null) {
+                boton.setBackground(java.awt.Color.RED);
+                boton.setEnabled(false);
+            }
+        }
+    }
+}
+    
+    
+    private javax.swing.JButton obtenerBotonPorId(int id) {
+    switch (id) {
+        case 1: return btnAsientoA1;
+        case 2: return btnAsientoA2;
+        case 3: return btnAsientoA3;
+        case 4: return btnAsientoA4;
+        case 5: return btnAsientoA5;
+        case 6: return btnAsientoA6;
+        case 7: return btnAsientoA7;
+        case 8: return btnAsientoA8;
+        case 9: return btnAsientoB1; 
+        case 10: return btnAsientoB2;
+        case 11: return btnAsientoB3;
+        case 12: return btnAsientoB4;
+        case 13: return btnAsientoB5;
+        case 14: return btnAsientoB6;
+        case 15: return btnAsientoB7;
+        case 16: return btnAsientoB8;
+        default: return null;
+    }
+}
+    
+    
+    
+    
+    
+    
+    
+    
+    
 
     /**
      * Creates new form SeleccionarAsientoUI
@@ -50,51 +145,131 @@ public class SeleccionarAsientoUI extends javax.swing.JPanel {
 
         btnAsientoA1.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnAsientoA1.setText("A1");
+        btnAsientoA1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnAsientoA1ActionPerformed(evt);
+            }
+        });
 
         btnAsientoA2.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnAsientoA2.setText("A2");
+        btnAsientoA2.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnAsientoA2ActionPerformed(evt);
+            }
+        });
 
         btnAsientoA3.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnAsientoA3.setText("A3");
+        btnAsientoA3.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnAsientoA3ActionPerformed(evt);
+            }
+        });
 
         btnAsientoA4.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnAsientoA4.setText("A4");
+        btnAsientoA4.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnAsientoA4ActionPerformed(evt);
+            }
+        });
 
         btnAsientoA5.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnAsientoA5.setText("A5");
+        btnAsientoA5.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnAsientoA5ActionPerformed(evt);
+            }
+        });
 
         btnAsientoA6.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnAsientoA6.setText("A6");
+        btnAsientoA6.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnAsientoA6ActionPerformed(evt);
+            }
+        });
 
         btnAsientoA7.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnAsientoA7.setText("A7");
+        btnAsientoA7.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnAsientoA7ActionPerformed(evt);
+            }
+        });
 
         btnAsientoA8.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnAsientoA8.setText("A8");
+        btnAsientoA8.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnAsientoA8ActionPerformed(evt);
+            }
+        });
 
         btnAsientoB6.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnAsientoB6.setText("B6");
+        btnAsientoB6.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnAsientoB6ActionPerformed(evt);
+            }
+        });
 
         btnAsientoB7.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnAsientoB7.setText("B7");
+        btnAsientoB7.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnAsientoB7ActionPerformed(evt);
+            }
+        });
 
         btnAsientoB8.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnAsientoB8.setText("B8");
+        btnAsientoB8.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnAsientoB8ActionPerformed(evt);
+            }
+        });
 
         btnAsientoB1.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnAsientoB1.setText("B1");
+        btnAsientoB1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnAsientoB1ActionPerformed(evt);
+            }
+        });
 
         btnAsientoB2.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnAsientoB2.setText("B2");
+        btnAsientoB2.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnAsientoB2ActionPerformed(evt);
+            }
+        });
 
         btnAsientoB3.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnAsientoB3.setText("B3");
+        btnAsientoB3.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnAsientoB3ActionPerformed(evt);
+            }
+        });
 
         btnAsientoB4.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnAsientoB4.setText("B4");
+        btnAsientoB4.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnAsientoB4ActionPerformed(evt);
+            }
+        });
 
         btnAsientoB5.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnAsientoB5.setText("B5");
+        btnAsientoB5.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnAsientoB5ActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
@@ -105,9 +280,9 @@ public class SeleccionarAsientoUI extends javax.swing.JPanel {
                 .addComponent(jLabel1)
                 .addContainerGap(8, Short.MAX_VALUE))
             .addGroup(layout.createSequentialGroup()
+                .addGap(44, 44, 44)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(44, 44, 44)
                         .addComponent(btnAsientoA1, javax.swing.GroupLayout.PREFERRED_SIZE, 52, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(18, 18, 18)
                         .addComponent(btnAsientoA2, javax.swing.GroupLayout.PREFERRED_SIZE, 52, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -124,7 +299,6 @@ public class SeleccionarAsientoUI extends javax.swing.JPanel {
                         .addGap(18, 18, 18)
                         .addComponent(btnAsientoA8, javax.swing.GroupLayout.PREFERRED_SIZE, 52, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(44, 44, 44)
                         .addComponent(btnAsientoB1, javax.swing.GroupLayout.PREFERRED_SIZE, 52, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(18, 18, 18)
                         .addComponent(btnAsientoB2, javax.swing.GroupLayout.PREFERRED_SIZE, 52, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -170,6 +344,89 @@ public class SeleccionarAsientoUI extends javax.swing.JPanel {
                 .addContainerGap(32, Short.MAX_VALUE))
         );
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnAsientoA1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAsientoA1ActionPerformed
+        // TODO add your handling code here:
+        seleccionarAsiento(1, btnAsientoA1);
+    }//GEN-LAST:event_btnAsientoA1ActionPerformed
+
+    private void btnAsientoA2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAsientoA2ActionPerformed
+        // TODO add your handling code here:
+        seleccionarAsiento(2, btnAsientoA2);
+    }//GEN-LAST:event_btnAsientoA2ActionPerformed
+
+    private void btnAsientoA3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAsientoA3ActionPerformed
+        // TODO add your handling code here:
+        seleccionarAsiento(3, btnAsientoA3);
+    }//GEN-LAST:event_btnAsientoA3ActionPerformed
+
+    private void btnAsientoA4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAsientoA4ActionPerformed
+        // TODO add your handling code here:
+        seleccionarAsiento(4, btnAsientoA4);
+    }//GEN-LAST:event_btnAsientoA4ActionPerformed
+
+    private void btnAsientoA5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAsientoA5ActionPerformed
+        // TODO add your handling code here:
+        seleccionarAsiento(5, btnAsientoA5);
+    }//GEN-LAST:event_btnAsientoA5ActionPerformed
+
+    private void btnAsientoA6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAsientoA6ActionPerformed
+        // TODO add your handling code here:
+        seleccionarAsiento(6, btnAsientoA6);
+        
+        
+    }//GEN-LAST:event_btnAsientoA6ActionPerformed
+
+    private void btnAsientoA7ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAsientoA7ActionPerformed
+        // TODO add your handling code here:
+        seleccionarAsiento(7, btnAsientoA7);
+        
+    }//GEN-LAST:event_btnAsientoA7ActionPerformed
+
+    private void btnAsientoA8ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAsientoA8ActionPerformed
+        // TODO add your handling code here:
+        seleccionarAsiento(8, btnAsientoA8);
+    }//GEN-LAST:event_btnAsientoA8ActionPerformed
+
+    private void btnAsientoB1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAsientoB1ActionPerformed
+        // TODO add your handling code here:
+        seleccionarAsiento(9, btnAsientoB1);
+    }//GEN-LAST:event_btnAsientoB1ActionPerformed
+
+    private void btnAsientoB2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAsientoB2ActionPerformed
+        // TODO add your handling code here:
+        seleccionarAsiento(10, btnAsientoB2);
+    }//GEN-LAST:event_btnAsientoB2ActionPerformed
+
+    private void btnAsientoB3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAsientoB3ActionPerformed
+        // TODO add your handling code here:
+        seleccionarAsiento(11, btnAsientoB3);
+    }//GEN-LAST:event_btnAsientoB3ActionPerformed
+
+    private void btnAsientoB4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAsientoB4ActionPerformed
+        // TODO add your handling code here:
+        seleccionarAsiento(12, btnAsientoB4);
+    }//GEN-LAST:event_btnAsientoB4ActionPerformed
+
+    private void btnAsientoB5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAsientoB5ActionPerformed
+        // TODO add your handling code here:
+        seleccionarAsiento(13, btnAsientoB5);
+    }//GEN-LAST:event_btnAsientoB5ActionPerformed
+
+    private void btnAsientoB6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAsientoB6ActionPerformed
+        // TODO add your handling code here:
+        seleccionarAsiento(14, btnAsientoB6);
+    }//GEN-LAST:event_btnAsientoB6ActionPerformed
+
+    private void btnAsientoB7ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAsientoB7ActionPerformed
+        // TODO add your handling code here:
+        seleccionarAsiento(15, btnAsientoB7);
+    }//GEN-LAST:event_btnAsientoB7ActionPerformed
+
+    private void btnAsientoB8ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAsientoB8ActionPerformed
+        // TODO add your handling code here:
+        seleccionarAsiento(16, btnAsientoB8);
+    }//GEN-LAST:event_btnAsientoB8ActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

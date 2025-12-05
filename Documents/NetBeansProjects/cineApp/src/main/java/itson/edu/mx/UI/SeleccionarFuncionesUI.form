@@ -183,6 +183,9 @@
         </Property>
         <Property name="text" type="java.lang.String" value="ESCOGER ASIENTO"/>
       </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnEscogerSala1ActionPerformed"/>
+      </Events>
     </Component>
     <Component class="javax.swing.JButton" name="btnEscogerSala2">
       <Properties>
@@ -191,6 +194,9 @@
         </Property>
         <Property name="text" type="java.lang.String" value="ESCOGER ASIENTO"/>
       </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnEscogerSala2ActionPerformed"/>
+      </Events>
     </Component>
     <Component class="javax.swing.JButton" name="btnEscogerSala3">
       <Properties>
@@ -199,11 +205,17 @@
         </Property>
         <Property name="text" type="java.lang.String" value="ESCOGER ASIENTO"/>
       </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnEscogerSala3ActionPerformed"/>
+      </Events>
     </Component>
     <Component class="javax.swing.JButton" name="btnRegiistros">
       <Properties>
         <Property name="text" type="java.lang.String" value="VER REGISTROS"/>
       </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnRegiistrosActionPerformed"/>
+      </Events>
     </Component>
   </SubComponents>
 </Form>

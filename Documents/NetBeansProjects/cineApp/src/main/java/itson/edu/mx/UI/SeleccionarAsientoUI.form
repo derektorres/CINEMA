@@ -22,9 +22,9 @@
               <EmptySpace pref="8" max="32767" attributes="0"/>
           </Group>
           <Group type="102" attributes="0">
+              <EmptySpace min="44" pref="44" max="-2" attributes="0"/>
               <Group type="103" groupAlignment="0" attributes="0">
                   <Group type="102" alignment="0" attributes="0">
-                      <EmptySpace min="-2" pref="44" max="-2" attributes="0"/>
                       <Component id="btnAsientoA1" min="-2" pref="52" max="-2" attributes="0"/>
                       <EmptySpace type="separate" max="-2" attributes="0"/>
                       <Component id="btnAsientoA2" min="-2" pref="52" max="-2" attributes="0"/>
@@ -42,7 +42,6 @@
                       <Component id="btnAsientoA8" min="-2" pref="52" max="-2" attributes="0"/>
                   </Group>
                   <Group type="102" attributes="0">
-                      <EmptySpace min="-2" pref="44" max="-2" attributes="0"/>
                       <Component id="btnAsientoB1" min="-2" pref="52" max="-2" attributes="0"/>
                       <EmptySpace type="separate" max="-2" attributes="0"/>
                       <Component id="btnAsientoB2" min="-2" pref="52" max="-2" attributes="0"/>
@@ -113,6 +112,9 @@
         </Property>
         <Property name="text" type="java.lang.String" value="A1"/>
       </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnAsientoA1ActionPerformed"/>
+      </Events>
     </Component>
     <Component class="javax.swing.JButton" name="btnAsientoA2">
       <Properties>
@@ -121,6 +123,9 @@
         </Property>
         <Property name="text" type="java.lang.String" value="A2"/>
       </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnAsientoA2ActionPerformed"/>
+      </Events>
     </Component>
     <Component class="javax.swing.JButton" name="btnAsientoA3">
       <Properties>
@@ -129,6 +134,9 @@
         </Property>
         <Property name="text" type="java.lang.String" value="A3"/>
       </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnAsientoA3ActionPerformed"/>
+      </Events>
     </Component>
     <Component class="javax.swing.JButton" name="btnAsientoA4">
       <Properties>
@@ -137,6 +145,9 @@
         </Property>
         <Property name="text" type="java.lang.String" value="A4"/>
       </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnAsientoA4ActionPerformed"/>
+      </Events>
     </Component>
     <Component class="javax.swing.JButton" name="btnAsientoA5">
       <Properties>
@@ -145,6 +156,9 @@
         </Property>
         <Property name="text" type="java.lang.String" value="A5"/>
       </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnAsientoA5ActionPerformed"/>
+      </Events>
     </Component>
     <Component class="javax.swing.JButton" name="btnAsientoA6">
       <Properties>
@@ -153,6 +167,9 @@
         </Property>
         <Property name="text" type="java.lang.String" value="A6"/>
       </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnAsientoA6ActionPerformed"/>
+      </Events>
     </Component>
     <Component class="javax.swing.JButton" name="btnAsientoA7">
       <Properties>
@@ -161,6 +178,9 @@
         </Property>
         <Property name="text" type="java.lang.String" value="A7"/>
       </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnAsientoA7ActionPerformed"/>
+      </Events>
     </Component>
     <Component class="javax.swing.JButton" name="btnAsientoA8">
       <Properties>
@@ -169,6 +189,9 @@
         </Property>
         <Property name="text" type="java.lang.String" value="A8"/>
       </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnAsientoA8ActionPerformed"/>
+      </Events>
     </Component>
     <Component class="javax.swing.JButton" name="btnAsientoB6">
       <Properties>
@@ -177,6 +200,9 @@
         </Property>
         <Property name="text" type="java.lang.String" value="B6"/>
       </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnAsientoB6ActionPerformed"/>
+      </Events>
     </Component>
     <Component class="javax.swing.JButton" name="btnAsientoB7">
       <Properties>
@@ -185,6 +211,9 @@
         </Property>
         <Property name="text" type="java.lang.String" value="B7"/>
       </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnAsientoB7ActionPerformed"/>
+      </Events>
     </Component>
     <Component class="javax.swing.JButton" name="btnAsientoB8">
       <Properties>
@@ -193,6 +222,9 @@
         </Property>
         <Property name="text" type="java.lang.String" value="B8"/>
       </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnAsientoB8ActionPerformed"/>
+      </Events>
     </Component>
     <Component class="javax.swing.JButton" name="btnAsientoB1">
       <Properties>
@@ -201,6 +233,9 @@
         </Property>
         <Property name="text" type="java.lang.String" value="B1"/>
       </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnAsientoB1ActionPerformed"/>
+      </Events>
     </Component>
     <Component class="javax.swing.JButton" name="btnAsientoB2">
       <Properties>
@@ -209,6 +244,9 @@
         </Property>
         <Property name="text" type="java.lang.String" value="B2"/>
       </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnAsientoB2ActionPerformed"/>
+      </Events>
     </Component>
     <Component class="javax.swing.JButton" name="btnAsientoB3">
       <Properties>
@@ -217,6 +255,9 @@
         </Property>
         <Property name="text" type="java.lang.String" value="B3"/>
       </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnAsientoB3ActionPerformed"/>
+      </Events>
     </Component>
     <Component class="javax.swing.JButton" name="btnAsientoB4">
       <Properties>
@@ -225,6 +266,9 @@
         </Property>
         <Property name="text" type="java.lang.String" value="B4"/>
       </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnAsientoB4ActionPerformed"/>
+      </Events>
     </Component>
     <Component class="javax.swing.JButton" name="btnAsientoB5">
       <Properties>
@@ -233,6 +277,9 @@
         </Property>
         <Property name="text" type="java.lang.String" value="B5"/>
       </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnAsientoB5ActionPerformed"/>
+      </Events>
     </Component>
   </SubComponents>
 </Form>
